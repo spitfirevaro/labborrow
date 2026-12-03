@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — LabBorrow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-header" style="background: var(--secondary);">
+        <h1>Daftar Akun LabBorrow</h1>
+        <p>Buat akun baru untuk peminjaman alat praktikum</p>
+      </div>
+      <div class="auth-body">
+        <div id="alertBox" class="alert alert-err"></div>
+        <form id="registerForm">
+          <div class="form-group">
+            <label for="name">Nama Lengkap</label>
+            <input id="name" class="input" type="text" placeholder="Masukkan nama lengkap" required />
+          </div>
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input id="username" class="input" type="text" placeholder="Pilih username" required />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input id="password" class="input" type="password" placeholder="Buat password" required />
+          </div>
+          <button type="submit" class="btn btn-secondary">Daftar</button>
+        </form>
+        <div class="auth-footer">
+          Sudah punya akun? <a href="index.html">Login di sini</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById("alertBox");
+      alertBox.style.display = "none";
+      try {
+        await apiRequest("/api/register", {
+          method: "POST",
+          body: JSON.stringify({
+            name: document.getElementById("name").value,
+            username: document.getElementById("username").value,
+            password: document.getElementById("password").value,
+          }),
+        });
+        alert("Registrasi berhasil! Silakan login.");
+        window.location.href = "index.html";
+      } catch (err) {
+        alertBox.textContent = err.message;
+        alertBox.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>

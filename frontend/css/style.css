@@ -1,0 +1,156 @@
+:root {
+  --primary: #1E3A8A;
+  --primary-hover: #2563EB;
+  --secondary: #0F766E;
+  --bg: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #CBD5E1;
+  --text: #0F172A;
+  --muted: #475569;
+  --warn-bg: #FEF3C7;
+  --warn-text: #92400E;
+  --ok-bg: #D1FAE5;
+  --ok-text: #065F46;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.mono { font-family: 'JetBrains Mono', Consolas, monospace; }
+
+/* Auth layout */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+}
+.auth-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 20px 24px;
+}
+.auth-header h1 { font-size: 20px; font-weight: 700; }
+.auth-header p { font-size: 13px; color: #BFDBFE; margin-top: 4px; }
+.auth-body { padding: 24px; }
+
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+.input:focus { border-color: var(--primary-hover); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-primary { width: 100%; background: var(--primary-hover); color: #fff; }
+.btn-primary:hover { background: var(--primary); }
+.btn-secondary { width: 100%; background: var(--secondary); color: #fff; }
+.btn-sm { padding: 6px 12px; font-size: 12px; width: auto; }
+
+.auth-footer {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+.auth-footer a { color: var(--primary-hover); font-weight: 600; text-decoration: none; }
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  display: none;
+}
+.alert-err { background: #FEE2E2; color: #991B1B; }
+.alert-ok { background: var(--ok-bg); color: var(--ok-text); }
+
+/* Dashboard layout */
+.navbar {
+  background: #0F172A;
+  color: #fff;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand { font-size: 18px; font-weight: 800; color: #38BDF8; letter-spacing: 0.6px; }
+.nav-tabs { display: flex; gap: 10px; }
+.nav-tab {
+  background: transparent;
+  border: none;
+  color: #CBD5E1;
+  padding: 7px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-tab.active { background: var(--primary-hover); color: #fff; }
+.nav-user { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.pill { background: #334155; padding: 5px 12px; border-radius: 999px; }
+
+.container { max-width: 1020px; margin: 28px auto; padding: 0 20px; }
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.stat-label { font-size: 13px; color: var(--muted); font-weight: 600; }
+.stat-val { font-size: 28px; font-weight: 800; margin-top: 6px; color: var(--primary); }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 12px; }
+.panel-title { font-size: 16px; font-weight: 700; }
+.search-bar { max-width: 280px; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 13.5px; }
+th { background: #F1F5F9; font-weight: 700; color: #334155; }
+.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.badge-warn { background: var(--warn-bg); color: var(--warn-text); }
+.badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+.hidden { display: none; }

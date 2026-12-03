@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — LabBorrow</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">LABBORROW</div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-tab" data-tab="tools">Alat</button>
+      <button class="nav-tab" data-tab="loans">Pinjaman</button>
+    </nav>
+    <div class="nav-user">
+      <span id="userGreeting" class="pill">Halo, Pengguna</span>
+      <button class="btn btn-sm" style="background:#334155;color:#fff" onclick="logoutUser()">Keluar</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Alat</div>
+          <div id="statTotal" class="stat-val">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Sedang Dipinjam</div>
+          <div id="statBorrowed" class="stat-val" style="color:#D97706">-</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Alat Tersedia</div>
+          <div id="statAvailable" class="stat-val" style="color:#059669">-</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Pinjaman Terbaru</h2>
+          <span id="servedBy" class="mono" style="font-size:12px;color:#64748B"></span>
+        </div>
+        <table>
+          <thead><tr><th>Alat</th><th>Tanggal</th><th>Status</th></tr></thead>
+          <tbody id="recentLoansBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-tools" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Daftar Alat Laboratorium</h2>
+          <input id="searchTool" class="input search-bar" type="search" placeholder="Cari alat atau kategori..." />
+        </div>
+        <table>
+          <thead><tr><th>Nama Alat</th><th>Kategori</th><th>Tersedia / Total</th><th>Aksi</th></tr></thead>
+          <tbody id="toolsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-loans" class="hidden">
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Riwayat Peminjaman</h2>
+        </div>
+        <table>
+          <thead><tr><th>ID</th><th>Alat</th><th>Peminjam</th><th>Tanggal</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody id="loansBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script>
+    const user = getCurrentUser() || { name: "Rina", username: "rina" };
+    document.getElementById("userGreeting").textContent = `Halo, ${user.name.split(" ")[0]}`;
+
+    document.querySelectorAll(".nav-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ["dashboard", "tools", "loans"].forEach((t) => {
+          document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== btn.dataset.tab);
+        });
+        refreshAll();
+      });
+    });
+
+    function statusBadge(status) {
+      const cls = status === "Dipinjam" ? "badge-warn" : "badge-ok";
+      return `<span class="badge ${cls}">${status}</span>`;
+    }
+
+    async function loadDashboard() {
+      const data = await apiRequest("/api/dashboard");
+      document.getElementById("statTotal").textContent = data.summary.total_tools;
+      document.getElementById("statBorrowed").textContent = data.summary.borrowed_tools;
+      document.getElementById("statAvailable").textContent = data.summary.available_tools;
+      document.getElementById("servedBy").textContent = `Backend: ${data.served_by}`;
+      document.getElementById("recentLoansBody").innerHTML = data.recent_loans
+        .map((l) => `<tr><td>${l.tool_name}</td><td class="mono">${l.date}</td><td>${statusBadge(l.status)}</td></tr>`)
+        .join("");
+    }
+
+    async function loadTools(q = "") {
+      const data = await apiRequest(`/api/tools?q=${encodeURIComponent(q)}`);
+      document.getElementById("toolsBody").innerHTML = data.tools
+        .map((t) => `
+          <tr>
+            <td>${t.name}</td>
+            <td>${t.category}</td>
+            <td class="mono">${t.stock_available} / ${t.stock_total}</td>
+            <td><button class="btn btn-primary btn-sm" ${t.stock_available <= 0 ? "disabled" : ""} onclick="borrowTool(${t.id})">Pinjam</button></td>
+          </tr>`)
+        .join("");
+    }
+
+    async function loadLoans() {
+      const data = await apiRequest("/api/loans");
+      document.getElementById("loansBody").innerHTML = data.loans
+        .map((l) => `
+          <tr>
+            <td class="mono">#${l.id}</td>
+            <td>${l.tool_name}</td>
+            <td>${l.username}</td>
+            <td class="mono">${l.date}</td>
+            <td>${statusBadge(l.status)}</td>
+            <td>${l.status === "Dipinjam" ? `<button class="btn btn-secondary btn-sm" onclick="returnLoan(${l.id})">Kembalikan</button>` : "-"}</td>
+          </tr>`)
+        .join("");
+    }
+
+    async function borrowTool(toolId) {
+      await apiRequest("/api/loans", {
+        method: "POST",
+        body: JSON.stringify({ username: user.username, tool_id: toolId }),
+      });
+      refreshAll();
+    }
+
+    async function returnLoan(loanId) {
+      await apiRequest(`/api/loans/${loanId}/return`, { method: "PUT" });
+      refreshAll();
+    }
+
+    function refreshAll() {
+      loadDashboard().catch(console.error);
+      loadTools(document.getElementById("searchTool").value).catch(console.error);
+      loadLoans().catch(console.error);
+    }
+
+    document.getElementById("searchTool").addEventListener("input", (e) => loadTools(e.target.value));
+    refreshAll();
+  </script>
+</body>
+</html>
