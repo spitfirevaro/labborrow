@@ -1,0 +1,16 @@
+{
+  "name": "labborrow-frontend",
+  "version": "1.0.0",
+  "description": "LabBorrow static front-end with Twelve-Factor config & HTTP API client",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -2,8 +2,12 @@
 // Jika dijalankan lokal / EC2 dengan Flask API aktif, request dikirim via HTTP fetch().
 // Jika di-deploy standalone di Vercel (tanpa server Flask lokal), otomatis memakai mode demo localStorage
 // agar seluruh fitur (Login, Register, Dashboard, Alat, Pinjaman) tetap berjalan normal saat diakses live.
+const runtimeConfig = window.LABBORROW_CONFIG || {};
 const isLocalHost = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-const API_BASE_URL = window.LABBORROW_API_URL || (isLocalHost ? "http://localhost:5000" : "");
+const API_BASE_URL =
+  window.LABBORROW_API_URL ||
+  runtimeConfig.API_BASE_URL ||
+  (isLocalHost ? "http://localhost:5000" : "");
 
 const SEED_STATE = {
   users: {

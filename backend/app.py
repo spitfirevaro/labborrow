@@ -1,15 +1,31 @@
 """
 LabBorrow Back-end API (Flask + In-Memory Dict/JSON, tanpa database).
-Komunikasi menggunakan protokol HTTP (port 5000).
+Menerapkan prinsip Twelve-Factor App:
+- Codebase: satu repo Git terpusat
+- Dependencies: dideklarasikan eksplisit di requirements.txt (diisolasi dengan venv)
+- Config: seluruh konfigurasi lingkungan dibaca dari environment variables / .env
 """
 import os
 import socket
 from datetime import date
 from flask import Flask, jsonify, request
 
-app = Flask(__name__)
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
 
-# Data awal hardcoded dalam memori (konsisten antar-instance sesuai Tugas 10)
+APP_ENV = os.environ.get("APP_ENV", "development")
+HOST = os.environ.get("HOST", "0.0.0.0")
+PORT = int(os.environ.get("PORT", "5000"))
+FLASK_DEBUG = os.environ.get("FLASK_DEBUG", "false").lower() == "true"
+CORS_ALLOWED_ORIGINS = os.environ.get("CORS_ALLOWED_ORIGINS", "*")
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-fallback-key")
+
+# Data awal hardcoded dalam memori (konsisten antar-instance)
 USERS = {
     "rina": {"name": "Rina Putri", "username": "rina", "password": "password123"}
 }
@@ -29,8 +45,8 @@ LOANS = [
 
 @app.after_request
 def add_cors_headers(response):
-    """Izinkan akses HTTP dari front-end (berbeda origin/port)."""
-    response.headers["Access-Control-Allow-Origin"] = "*"
+    """Izinkan akses HTTP dari front-end sesuai konfigurasi CORS_ALLOWED_ORIGINS."""
+    response.headers["Access-Control-Allow-Origin"] = CORS_ALLOWED_ORIGINS
     response.headers["Access-Control-Allow-Headers"] = "Content-Type"
     response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, OPTIONS"
     return response
@@ -41,6 +57,7 @@ def health():
     return jsonify({
         "status": "ok",
         "service": "LabBorrow API",
+        "environment": APP_ENV,
         "instance": socket.gethostname(),
     }), 200
 
@@ -154,5 +171,4 @@ def return_loan(loan_id):
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "5000"))
-    app.run(host="0.0.0.0", port=port, debug=False)
+    app.run(host=HOST, port=PORT, debug=FLASK_DEBUG)
