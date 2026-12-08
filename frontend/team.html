@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Anggota Kelompok — LabBorrow</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .team-hero {
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 60%, #0F766E 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.16);
+    }
+    .team-hero h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
+    .team-hero p { font-size: 14px; color: #E2E8F0; max-width: 720px; line-height: 1.5; }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .member-card {
+      background: #fff;
+      border: 1px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .member-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.09);
+    }
+    .member-top { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .av-1 { background: #1E3A8A; }
+    .av-2 { background: #2563EB; }
+    .av-3 { background: #0F766E; }
+    .av-4 { background: #7C3AED; }
+    .member-name { font-size: 16px; font-weight: 700; color: #0F172A; }
+    .member-nim { font-size: 12.5px; color: #475569; margin-top: 2px; }
+    .role-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #EFF6FF;
+      color: #1D4ED8;
+      border: 1px solid #BFDBFE;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .member-desc { font-size: 13px; color: #475569; line-height: 1.5; }
+    .member-meta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #E2E8F0;
+      font-size: 12px;
+      color: #64748B;
+      display: flex;
+      justify-content: space-between;
+    }
+    .nav-link {
+      text-decoration: none;
+      color: #CBD5E1;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-link:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .nav-link.active { background: #2563EB; color: #fff; }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">LABBORROW</div>
+    <nav class="nav-tabs">
+      <a class="nav-link" href="dashboard.html">Dashboard</a>
+      <a class="nav-link" href="index.html">Login</a>
+      <a class="nav-link" href="register.html">Register</a>
+      <a class="nav-link active" href="team.html">Profil Anggota</a>
+    </nav>
+    <div class="nav-user">
+      <span class="pill">Tugas 12 — PaaS (Vercel)</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="team-hero">
+      <h1>Profil Anggota Kelompok — Proyek LabBorrow</h1>
+      <p>
+        Tim pengembang aplikasi peminjaman alat laboratorium berbasis web (CAK3EAB3 Komputasi Awan dan Terdistribusi, Universitas Telkom).
+      </p>
+    </section>
+
+    <section class="team-grid">
+      <article class="member-card">
+        <div class="member-top">
+          <div class="avatar av-1">RA</div>
+          <div>
+            <div class="member-name">Ruviera Alvaro</div>
+            <div class="member-nim mono">NIM: 1301XXXXXX</div>
+          </div>
+        </div>
+        <span class="role-tag">Cloud Architect &amp; DevOps</span>
+        <p class="member-desc">
+          Merancang arsitektur three-tier, deployment IaaS (AWS EC2) dan PaaS (Vercel), serta integrasi repository GitHub.
+        </p>
+        <div class="member-meta">
+          <span>Kelas IF-XX-XX</span>
+          <span class="mono">LabBorrow Team</span>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-top">
+          <div class="avatar av-2">A2</div>
+          <div>
+            <div class="member-name">Anggota Kelompok 2</div>
+            <div class="member-nim mono">NIM: 1301XXXXXX</div>
+          </div>
+        </div>
+        <span class="role-tag">Frontend &amp; UI/UX Designer</span>
+        <p class="member-desc">
+          Menyusun wireframe high-fidelity, sistem warna, tipografi, serta implementasi halaman HTML/CSS/JS LabBorrow.
+        </p>
+        <div class="member-meta">
+          <span>Kelas IF-XX-XX</span>
+          <span class="mono">LabBorrow Team</span>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-top">
+          <div class="avatar av-3">A3</div>
+          <div>
+            <div class="member-name">Anggota Kelompok 3</div>
+            <div class="member-nim mono">NIM: 1301XXXXXX</div>
+          </div>
+        </div>
+        <span class="role-tag">Backend Engineer (Flask API)</span>
+        <p class="member-desc">
+          Mengembangkan endpoint REST API Python Flask, manajemen state in-memory, serta validasi alur peminjaman dan pengembalian alat.
+        </p>
+        <div class="member-meta">
+          <span>Kelas IF-XX-XX</span>
+          <span class="mono">LabBorrow Team</span>
+        </div>
+      </article>
+
+      <article class="member-card">
+        <div class="member-top">
+          <div class="avatar av-4">A4</div>
+          <div>
+            <div class="member-name">Anggota Kelompok 4</div>
+            <div class="member-nim mono">NIM: 1301XXXXXX</div>
+          </div>
+        </div>
+        <span class="role-tag">QA, Network &amp; Documentation</span>
+        <p class="member-desc">
+          Melakukan pengujian endpoint HTTP, verifikasi subnetting &amp; security group, serta dokumentasi tugas dan analisis PaaS/IaaS.
+        </p>
+        <div class="member-meta">
+          <span>Kelas IF-XX-XX</span>
+          <span class="mono">LabBorrow Team</span>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
