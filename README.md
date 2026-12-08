@@ -1,6 +1,6 @@
 # LabBorrow — Aplikasi Peminjaman Alat Laboratorium
 
-Proyek aplikasi peminjaman alat laboratorium (Tugas 10–13 Komputasi Awan dan Terdistribusi) yang mengadopsi prinsip **Twelve-Factor App**:
+Proyek aplikasi peminjaman alat laboratorium yang mengadopsi prinsip **Twelve-Factor App**:
 1. **Codebase:** Satu repositori Git terpusat (`https://github.com/spitfirevaro/labborrow`).
 2. **Dependencies:** Dideklarasikan secara eksplisit dan terisolasi melalui `backend/requirements.txt` (Python `venv`) dan `frontend/package.json` (Node.js).
 3. **Config (Development Configuration):** Seluruh konfigurasi (`PORT`, `HOST`, `APP_ENV`, `FLASK_DEBUG`, `API_BASE_URL`, `SECRET_KEY`) dipisahkan dari kode sumber menggunakan *environment variables* / `.env` (template tersedia di `backend/.env.example` dan `frontend/.env.example`).
