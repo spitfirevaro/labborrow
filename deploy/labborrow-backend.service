@@ -1,0 +1,18 @@
+[Unit]
+Description=LabBorrow Flask Back-end API Service
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/home/ubuntu/labborrow/backend
+Environment="APP_ENV=production"
+Environment="HOST=0.0.0.0"
+Environment="PORT=5000"
+Environment="FLASK_DEBUG=false"
+Environment="CORS_ALLOWED_ORIGINS=*"
+ExecStart=/usr/bin/python3 /home/ubuntu/labborrow/backend/app.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
